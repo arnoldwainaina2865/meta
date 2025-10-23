@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations - Little Lemon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #495E57;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        #bookings-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .booking-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #495E57;
+        }
+        
+        .booking-card h3 {
+            color: #495E57;
+            margin-bottom: 10px;
+        }
+        
+        .booking-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .info-item {
+            padding: 5px 0;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    {% include 'partials/_header.html' %}
+    
+    <div class="container">
+        <h1>All Reservations</h1>
+        
+        <div id="bookings-container"></div>
+        <div id="bookings-display"></div>
+    </div>
+    
+    <script>
+        // Parse JSON data passed from Django
+        const bookings = JSON.parse('{{ bookings|safe }}');
+        console.log(bookings);
+        
+        // Pretty print JSON
+        const pretty_json = JSON.stringify(bookings, null, 2);
+        
+        // Display pretty JSON
+        document.getElementById('bookings-display').innerHTML = 
+            '<pre>' + pretty_json + '</pre>';
+        
+        // Create user-friendly booking cards
+        const container = document.getElementById('bookings-container');
+        bookings.forEach(booking => {
+            const fields = booking.fields;
+            const card = document.createElement('div');
+            card.className = 'booking-card';
+            card.innerHTML = `
+                <h3>Booking #${booking.pk}</h3>
+                <div class="booking-info">
+                    <div class="info-item">
+                        <span class="info-label">Name:</span> ${fields.first_name} ${fields.last_name}
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Guests:</span> ${fields.guest_number}
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date:</span> ${fields.reservation_date}
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Time Slot:</span> ${fields.reservation_slot}:00
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Comment:</span> ${fields.comment || 'None'}
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

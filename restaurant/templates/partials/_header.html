@@ -1,0 +1,45 @@
+<style>
+    nav {
+        background: #495E57;
+        padding: 15px 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+    
+    nav li {
+        display: inline;
+    }
+    
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    
+    nav a:hover {
+        background: #F4CE14;
+        color: #495E57;
+    }
+</style>
+
+<nav>
+    <ul>
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'menu' %}">Menu</a></li>
+        <li><a href="{% url 'book' %}">Book</a></li>
+        <li><a href="{% url 'bookings' %}">Reservations</a></li>
+    </ul>
+</nav>
